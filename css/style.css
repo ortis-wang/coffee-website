@@ -875,8 +875,9 @@ button {
 
 .news-item {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 200px 1fr;
   gap: 24px;
+  align-items: center;
   background: var(--milk);
   border-radius: var(--radius);
   overflow: hidden;
@@ -891,7 +892,9 @@ button {
 }
 
 .news-item .thumb {
+  align-self: stretch;
   overflow: hidden;
+  min-height: 150px;
 }
 
 .news-item .thumb img {
@@ -906,12 +909,13 @@ button {
 }
 
 .news-item .info {
-  padding: 24px 24px 24px 0;
+  padding: 20px 24px 20px 0;
 }
 
 .news-item .info h3 {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .news-item .info h3 a {
@@ -931,7 +935,7 @@ button {
 /* 摘要正文：最多 2 行，超出省略 */
 .news-item .info p:not(.meta) {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1134,8 +1138,13 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .news-item .thumb {
+    min-height: 0;
+    height: 200px;
+  }
+
   .news-item .info {
-    padding: 0 24px 24px;
+    padding: 20px 24px 24px;
   }
 
   .footer-grid {
