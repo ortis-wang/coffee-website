@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品详情 - 斌斌咖啡</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html"><img src="assets/logo.jpeg" alt="斌斌咖啡 Logo">斌斌咖啡</a>
+      <nav class="nav-menu">
+        <a href="index.html">首页</a>
+        <a href="products.html">产品商城</a>
+        <a href="about.html">关于我们</a>
+        <a href="news.html">资讯动态</a>
+        <a href="stores.html">门店查询</a>
+        <a href="franchise.html">加盟合作</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="cart.html">🛒 购物车<span class="cart-badge">0</span></a>
+        <a href="login.html">登录</a>
+        <button class="nav-toggle" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="index.html">首页</a> / <a href="products.html">产品商城</a> / <span>商品详情</span>
+    </nav>
+  </div>
+
+  <section class="section" id="detail-main">
+    <div class="container detail-wrap">
+      <div class="media"><img id="detail-img" src="assets/coffee1.jpeg" ></div>
+      <div>
+        <h1 id="detail-name" style="margin-bottom:10px;">商品名称</h1>
+        <p id="detail-desc" style="color:var(--muted);margin-bottom:18px;">商品描述</p>
+        <p class="price" id="detail-price" style="font-size:28px;margin-bottom:20px;">￥0.00</p>
+
+        <!-- 规格选择 -->
+        <div class="option-row">
+          <label>杯型规格</label>
+          <div class="opts">
+            <button class="active" data-value="中杯">中杯</button>
+            <button data-value="大杯">大杯</button>
+          </div>
+        </div>
+        <div class="option-row">
+          <label>温度</label>
+          <div class="opts">
+            <button class="active" data-value="热饮">热饮</button>
+            <button data-value="冰饮">冰饮</button>
+          </div>
+        </div>
+
+        <!-- 数量 -->
+        <div class="qty-row">
+          <label>数量：</label>
+          <input type="number" id="qty-input" value="1" min="1">
+        </div>
+
+        <div style="display:flex;gap:14px;">
+          <button class="btn btn-primary" id="add-cart-btn">加入购物车</button>
+          <a href="cart.html" class="btn btn-outline" style="color:var(--brown-dark);border-color:var(--border);">去购物车</a>
+        </div>
+
+        <div class="notice" style="margin-top:24px;">
+          配送范围以内门店为准，现磨咖啡建议 30 分钟内饮用口感最佳；咖啡豆下单后 48 小时内发货。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品参数表 -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th style="width:180px;">咖啡豆产地</th><td>按单品批次标注，详见杯测卡</td></tr>
+            <tr><th>烘焙度</th><td>中深烘 / 浅烘（随品类不同）</td></tr>
+            <tr><th>风味描述</th><td>坚果、巧克力、焦糖，余韵干净</td></tr>
+            <tr><th>储存方式</th><td>避光、密封、常温保存，开封后两周内用完</td></tr>
+            <tr><th>过敏原提示</th><td>含乳制品；坚果类饮品可能含有微量坚果成分</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h4>斌斌咖啡</h4><p>一杯好咖啡，从一颗认真的豆子开始。</p></div>
+      <div><h4>快速导航</h4><ul><li><a href="products.html">产品商城</a></li><li><a href="about.html">关于我们</a></li><li><a href="news.html">资讯动态</a></li></ul></div>
+      <div><h4>帮助中心</h4><ul><li><a href="faq.html">常见问题</a></li><li><a href="order.html">订单查询</a></li><li><a href="privacy.html">隐私政策</a></li></ul></div>
+      <div><h4>联系方式</h4><ul><li>电话：400-888-6666</li><li>邮箱：hi@binbin.coffee</li><li>地址：天津市和平区咖啡路 88 号</li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> 斌斌咖啡 Binbin Coffee · 课程作业演示站点</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单查询 - 斌斌咖啡</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html"><img src="assets/logo.jpeg" alt="斌斌咖啡 Logo">斌斌咖啡</a>
+      <nav class="nav-menu">
+        <a href="index.html">首页</a>
+        <a href="products.html">产品商城</a>
+        <a href="about.html">关于我们</a>
+        <a href="news.html">资讯动态</a>
+        <a href="stores.html">门店查询</a>
+        <a href="franchise.html">加盟合作</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="cart.html">🛒 购物车<span class="cart-badge">0</span></a>
+        <a href="login.html">登录</a>
+        <button class="nav-toggle" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner page-banner">
+    <div class="container"><h1>订单查询</h1><p>输入订单号或手机号，查看配送进度。</p></div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:640px;">
+      <form class="form-card" onsubmit="event.preventDefault();alert('演示站点：查询结果如下表所示');">
+        <div class="form-group">
+          <label for="order_no">订单号</label>
+          <input type="text" id="order_no" placeholder="如 CX20261201001">
+        </div>
+        <div class="form-group">
+          <label for="order_phone">下单手机号</label>
+          <input type="tel" id="order_phone" placeholder="11 位手机号">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">查询订单</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-title"><h2>近期订单（示例数据）</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>订单号</th>
+              <th>商品</th>
+              <th>金额</th>
+              <th>下单时间</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>CX20261201001</td><td>生椰拿铁 ×1、美式 ×1</td><td>￥44.00</td><td>2026-12-01 09:24</td><td>配送中</td></tr>
+            <tr><td>CX20261128017</td><td>精品咖啡豆 500g ×1</td><td>￥68.00</td><td>2026-11-28 16:02</td><td>已完成</td></tr>
+            <tr><td>CX20261125009</td><td>拿铁 ×2、摩卡 ×1</td><td>￥69.00</td><td>2026-11-25 12:40</td><td>已完成</td></tr>
+            <tr><td>CX20261120033</td><td>冷萃咖啡 ×2</td><td>￥48.00</td><td>2026-11-20 18:15</td><td>已取消</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h4>斌斌咖啡</h4><p>一杯好咖啡，从一颗认真的豆子开始。</p></div>
+      <div><h4>快速导航</h4><ul><li><a href="products.html">产品商城</a></li><li><a href="about.html">关于我们</a></li><li><a href="news.html">资讯动态</a></li></ul></div>
+      <div><h4>帮助中心</h4><ul><li><a href="faq.html">常见问题</a></li><li><a href="order.html">订单查询</a></li><li><a href="privacy.html">隐私政策</a></li></ul></div>
+      <div><h4>联系方式</h4><ul><li>电话：400-888-6666</li><li>邮箱：hi@binbin.coffee</li><li>地址：天津市和平区咖啡路 88 号</li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> 斌斌咖啡 Binbin Coffee · 课程作业演示站点</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

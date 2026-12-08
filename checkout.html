@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单结算 - 斌斌咖啡</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html"><img src="assets/logo.jpeg" alt="斌斌咖啡 Logo">斌斌咖啡</a>
+      <nav class="nav-menu">
+        <a href="index.html">首页</a>
+        <a href="products.html">产品商城</a>
+        <a href="about.html">关于我们</a>
+        <a href="news.html">资讯动态</a>
+        <a href="stores.html">门店查询</a>
+        <a href="franchise.html">加盟合作</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="cart.html">🛒 购物车<span class="cart-badge">0</span></a>
+        <a href="login.html">登录</a>
+        <button class="nav-toggle" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner page-banner">
+    <div class="container"><h1>订单结算</h1><p>填写收货信息并选择支付方式。</p></div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start;">
+
+      <!-- 收货与支付表单 -->
+      <form id="checkout-form" class="form-card" style="max-width:none;">
+        <h2 style="margin-bottom:22px;font-size:20px;">收货信息</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="recv_name">收货人姓名 *</label>
+            <input type="text" id="recv_name" name="recv_name" placeholder="请输入姓名">
+            <p class="form-error"></p>
+          </div>
+          <div class="form-group">
+            <label for="recv_phone">手机号 *</label>
+            <input type="tel" id="recv_phone" name="recv_phone" placeholder="11 位手机号">
+            <p class="form-error"></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="recv_addr">详细收货地址 *</label>
+          <textarea id="recv_addr" name="recv_addr" placeholder="省 / 市 / 区 / 街道门牌号"></textarea>
+          <p class="form-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label>配送方式</label>
+          <div class="radio-group">
+            <label><input type="radio" name="delivery" value="store" checked> 门店自提</label>
+            <label><input type="radio" name="delivery" value="express"> 外卖配送（30 分钟内）</label>
+            <label><input type="radio" name="delivery" value="mail"> 快递邮寄（咖啡豆）</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>支付方式</label>
+          <div class="radio-group">
+            <label><input type="radio" name="pay" value="wechat" checked> 微信支付</label>
+            <label><input type="radio" name="pay" value="alipay"> 支付宝</label>
+            <label><input type="radio" name="pay" value="cash"> 货到付款</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="remark">订单备注（选填）</label>
+          <textarea id="remark" name="remark" placeholder="如：少冰、不要吸管、放门口等"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">提交订单</button>
+      </form>
+
+      <!-- 订单摘要 -->
+      <aside class="form-card" style="max-width:none;">
+        <h2 style="margin-bottom:18px;font-size:20px;">订单摘要</h2>
+        <div class="table-wrap" style="box-shadow:none;">
+          <table>
+            <tbody>
+              <tr><td>商品金额</td><td id="sum-goods">￥0.00</td></tr>
+              <tr><td>配送费</td><td>￥0.00（演示免配送费）</td></tr>
+              <tr><th>应付合计</th><th id="sum-total">￥0.00</th></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="notice" style="margin-top:18px;">
+          本站为课程演示站点，不会产生真实扣款；提交后购物车将被清空。
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h4>斌斌咖啡</h4><p>一杯好咖啡，从一颗认真的豆子开始。</p></div>
+      <div><h4>快速导航</h4><ul><li><a href="products.html">产品商城</a></li><li><a href="about.html">关于我们</a></li><li><a href="news.html">资讯动态</a></li></ul></div>
+      <div><h4>帮助中心</h4><ul><li><a href="faq.html">常见问题</a></li><li><a href="order.html">订单查询</a></li><li><a href="privacy.html">隐私政策</a></li></ul></div>
+      <div><h4>联系方式</h4><ul><li>电话：400-888-6666</li><li>邮箱：hi@binbin.coffee</li><li>地址：天津市和平区咖啡路 88 号</li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> 斌斌咖啡 Binbin Coffee · 课程作业演示站点</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* 结算页：从购物车读取金额填入摘要 */
+    (function () {
+      const cart = getCart();
+      const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
+      document.getElementById("sum-goods").textContent = "￥" + total.toFixed(2);
+      document.getElementById("sum-total").textContent = "￥" + total.toFixed(2);
+    })();
+  </script>
+</body>
+</html>

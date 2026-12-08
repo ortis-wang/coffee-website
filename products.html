@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品商城 - 斌斌咖啡</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html"><img src="assets/logo.jpeg" alt="斌斌咖啡 Logo">斌斌咖啡</a>
+      <nav class="nav-menu">
+        <a href="index.html">首页</a>
+        <a href="products.html">产品商城</a>
+        <a href="about.html">关于我们</a>
+        <a href="news.html">资讯动态</a>
+        <a href="stores.html">门店查询</a>
+        <a href="franchise.html">加盟合作</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="cart.html">🛒 购物车<span class="cart-badge">0</span></a>
+        <a href="login.html">登录</a>
+        <button class="nav-toggle" aria-label="菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner page-banner">
+    <div class="container">
+      <h1>产品商城</h1>
+      <p>现磨咖啡 · 冷萃特调 · 精品咖啡豆，全部明码标价</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- 分类筛选按钮（JS 控制显隐） -->
+      <div class="filter-tabs">
+        <button class="active" data-cat="all">全部</button>
+        <button data-cat="coffee">意式咖啡</button>
+        <button data-cat="cold">冷萃特调</button>
+        <button data-cat="beans">咖啡豆/粉</button>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" data-cat="coffee">
+          <div class="thumb"><img src="assets/coffee1.jpg" alt="经典美式"></div>
+          <div class="info">
+            <h3>经典美式</h3>
+            <p class="desc">深烘萃取，醇厚微苦，回甘清爽。</p>
+            <div class="price-row"><span class="price"><small>￥</small>18</span><a href="detail.html?id=1" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="coffee">
+          <div class="thumb"><img src="assets/coffee2.jpg" alt="拿铁"></div>
+          <div class="info">
+            <h3>拿铁</h3>
+            <p class="desc">浓缩融合蒸奶，绵密丝滑。</p>
+            <div class="price-row"><span class="price"><small>￥</small>22</span><a href="detail.html?id=2" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="coffee">
+          <div class="thumb"><img src="assets/coffee3.jpg" alt="卡布奇诺"></div>
+          <div class="info">
+            <h3>卡布奇诺</h3>
+            <p class="desc">咖啡、蒸奶、奶泡经典配比。</p>
+            <div class="price-row"><span class="price"><small>￥</small>22</span><a href="detail.html?id=3" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="coffee">
+          <div class="thumb"><img src="assets/coffee4.jpg" alt="摩卡"></div>
+          <div class="info">
+            <h3>摩卡</h3>
+            <p class="desc">巧克力与咖啡甜蜜相遇，顶部奶油。</p>
+            <div class="price-row"><span class="price"><small>￥</small>25</span><a href="detail.html?id=4" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="coffee">
+          <div class="thumb"><img src="assets/coffee5.jpg" alt="生椰拿铁"></div>
+          <div class="info">
+            <h3>生椰拿铁</h3>
+            <p class="desc">清甜椰香，夏日人气款。</p>
+            <div class="price-row"><span class="price"><small>￥</small>26</span><a href="detail.html?id=5" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="cold">
+          <div class="thumb"><img src="assets/coffee6.jpg" alt="冷萃咖啡"></div>
+          <div class="info">
+            <h3>冷萃咖啡</h3>
+            <p class="desc">低温慢萃 12 小时，果酸明亮。</p>
+            <div class="price-row"><span class="price"><small>￥</small>24</span><a href="detail.html?id=6" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="beans">
+          <div class="thumb"><img src="assets/banner2.jpg" alt="手冲单品耶加雪菲"></div>
+          <div class="info">
+            <h3>手冲单品 · 耶加雪菲</h3>
+            <p class="desc">柑橘花香，干净明亮。</p>
+            <div class="price-row"><span class="price"><small>￥</small>32</span><a href="detail.html?id=7" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+        <article class="product-card" data-cat="beans">
+          <div class="thumb"><img src="assets/beans2.jpg" alt="精品咖啡豆袋装"></div>
+          <div class="info">
+            <h3>精品咖啡豆 · 500g 袋装</h3>
+            <p class="desc">坚果巧克力风味，适配家用咖啡机。</p>
+            <div class="price-row"><span class="price"><small>￥</small>68</span><a href="detail.html?id=8" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">查看</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 价格对照表（表格标签练习） -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-title"><h2>饮品规格与价格表</h2><p>中杯 / 大杯差价及可选温度、糖度</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品名</th>
+              <th>分类</th>
+              <th>中杯</th>
+              <th>大杯</th>
+              <th>可选温度</th>
+              <th>可选糖度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>经典美式</td><td>意式咖啡</td><td>￥18</td><td>￥21</td><td>热 / 冰</td><td>无糖 / 半糖 / 全糖</td></tr>
+            <tr><td>拿铁</td><td>意式咖啡</td><td>￥22</td><td>￥25</td><td>热 / 冰</td><td>无糖 / 半糖 / 全糖</td></tr>
+            <tr><td>卡布奇诺</td><td>意式咖啡</td><td>￥22</td><td>￥25</td><td>热</td><td>无糖 / 半糖 / 全糖</td></tr>
+            <tr><td>摩卡</td><td>意式咖啡</td><td>￥25</td><td>￥28</td><td>热 / 冰</td><td>半糖 / 全糖</td></tr>
+            <tr><td>生椰拿铁</td><td>意式咖啡</td><td>￥26</td><td>￥29</td><td>冰 / 少冰</td><td>无糖 / 半糖</td></tr>
+            <tr><td>冷萃咖啡</td><td>冷萃特调</td><td>￥24</td><td>—</td><td>冰</td><td>无糖 / 微糖</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h4>斌斌咖啡</h4><p>一杯好咖啡，从一颗认真的豆子开始。</p></div>
+      <div><h4>快速导航</h4><ul><li><a href="products.html">产品商城</a></li><li><a href="about.html">关于我们</a></li><li><a href="news.html">资讯动态</a></li></ul></div>
+      <div><h4>帮助中心</h4><ul><li><a href="faq.html">常见问题</a></li><li><a href="order.html">订单查询</a></li><li><a href="privacy.html">隐私政策</a></li></ul></div>
+      <div><h4>联系方式</h4><ul><li>电话：400-888-6666</li><li>邮箱：hi@binbin.coffee</li><li>地址：天津市和平区咖啡路 88 号</li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> 斌斌咖啡 Binbin Coffee </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
