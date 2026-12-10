@@ -378,6 +378,18 @@ function initRegisterForm() {
       return;
     }
 
+    // 写入会员登记表（供管理后台查看）
+    try {
+      await cloud.database.from("member_registry").insert({
+        email: pendingOtp.email,
+        nickname: pendingOtp.email.split("@")[0],
+        phone: "",
+        source: "邮箱注册",
+      });
+    } catch (e) {
+      console.warn("登记表写入失败（不影响注册）", e);
+    }
+
     pendingOtp = null;
     alert("注册成功，请登录！");
     location.href = "login.html";

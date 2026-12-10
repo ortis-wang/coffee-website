@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 斌斌咖啡</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+    .admin-login {
+      max-width: 380px; margin: 80px auto; background: var(--milk);
+      border-radius: var(--radius); padding: 36px 30px; box-shadow: var(--shadow);
+      border: 1px solid rgba(201,138,61,.12);
+    }
+    .admin-login h1 { font-size: 22px; text-align: center; margin-bottom: 6px; }
+    .admin-login p.tip { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .admin-head h1 { font-size: 26px; margin: 0; }
+    .admin-head .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: var(--milk); border-radius: var(--radius); padding: 22px 20px;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(201,138,61,.1);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .stat-card .label { font-size: 13px; color: var(--muted); }
+    .stat-card .value { font-size: 30px; font-weight: 800; color: var(--brown-dark); letter-spacing: -.5px; }
+    .table-card {
+      background: var(--milk); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(201,138,61,.1);
+    }
+    .table-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid rgba(201,138,61,.14); gap: 12px; flex-wrap: wrap; }
+    .table-toolbar h2 { font-size: 17px; margin: 0; }
+    .table-toolbar input { max-width: 240px; padding: 9px 14px; border: 1px solid rgba(92,58,33,.2); border-radius: 999px; font-size: 14px; outline: none; background: #fff; }
+    .table-toolbar input:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px rgba(201,138,61,.14); }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .admin-table th { text-align: left; padding: 13px 22px; background: rgba(201,138,61,.07); color: var(--brown-dark); font-weight: 700; font-size: 13px; white-space: nowrap; }
+    .admin-table td { padding: 14px 22px; border-top: 1px solid rgba(201,138,61,.1); color: var(--text); }
+    .admin-table tr:hover td { background: rgba(201,138,61,.04); }
+    .badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 12px; background: rgba(201,138,61,.14); color: var(--caramel-deep); font-weight: 600; }
+    .empty { padding: 60px 20px; text-align: center; color: var(--muted); font-size: 15px; }
+    .btn-sm { padding: 8px 18px; font-size: 14px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; }
+    .btn-ghost { background: rgba(92,58,33,.08); color: var(--brown-dark); }
+    .btn-ghost:hover { background: rgba(92,58,33,.14); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">斌</span>
+        <span class="logo-text">斌斌咖啡<small>BINBIN COFFEE</small></span>
+      </a>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="products.html">产品商城</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="news.html">资讯动态</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 登录门 ===== -->
+  <div id="admin-gate" class="admin-login">
+    <h1>管理后台</h1>
+    <p class="tip">请输入管理员密码</p>
+    <div class="form-group">
+      <label for="admin-pwd">管理密码</label>
+      <input type="password" id="admin-pwd" placeholder="请输入管理密码">
+      <p class="form-error" id="gate-err"></p>
+    </div>
+    <button class="btn btn-primary btn-block" id="gate-btn" style="margin-top:8px;">进入后台</button>
+  </div>
+
+  <!-- ===== 后台主体 ===== -->
+  <div id="admin-main" class="admin-wrap" style="display:none;">
+    <div class="admin-head">
+      <div>
+        <h1>会员数据总览</h1>
+        <div class="sub">数据来自云数据库 member_registry 表</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-sm btn-ghost" id="refresh-btn">刷新数据</button>
+        <button class="btn-sm btn-ghost" id="logout-btn">退出</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <span class="label">注册用户总数</span>
+        <span class="value" id="stat-total">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">今日新增</span>
+        <span class="value" id="stat-today">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">最近注册</span>
+        <span class="value" id="stat-latest" style="font-size:17px;font-weight:700;">-</span>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-toolbar">
+        <h2>会员列表</h2>
+        <input type="text" id="search-input" placeholder="搜索邮箱或昵称…">
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="member-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>邮箱</th>
+              <th>昵称</th>
+              <th>手机号</th>
+              <th>注册方式</th>
+              <th>注册时间</th>
+            </tr>
+          </thead>
+          <tbody id="member-body">
+            <tr><td colspan="6" class="empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="js/cloud.js"></script>
+  <script>
+    /* 管理密码（改这里即可换成你自己的密码） */
+    var ADMIN_PASSWORD = "binbin2026";
+    var STORAGE_KEY = "binbin_admin_ok";
+    var allMembers = [];
+
+    var gate = document.getElementById("admin-gate");
+    var main = document.getElementById("admin-main");
+    var gateErr = document.getElementById("gate-err");
+
+    function fmtDate(iso) {
+      if (!iso) return "-";
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      var p = function (n) { return n < 10 ? "0" + n : n; };
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function renderTable(list) {
+      var body = document.getElementById("member-body");
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="6" class="empty">暂无注册用户</td></tr>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var m = list[i];
+        html += "<tr>" +
+          "<td>" + (i + 1) + "</td>" +
+          "<td>" + esc(m.email || "-") + "</td>" +
+          "<td>" + esc(m.nickname || "-") + "</td>" +
+          "<td>" + esc(m.phone || "-") + "</td>" +
+          '<td><span class="badge">' + esc(m.source || "邮箱注册") + "</span></td>" +
+          "<td>" + fmtDate(m.registered_at) + "</td>" +
+          "</tr>";
+      }
+      body.innerHTML = html;
+    }
+
+    function renderStats(list) {
+      document.getElementById("stat-total").textContent = list.length;
+      var today = new Date();
+      var todayStr = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+      var todayCount = 0;
+      list.forEach(function (m) {
+        var d = new Date(m.registered_at);
+        if (!isNaN(d.getTime())) {
+          var s = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+          if (s === todayStr) todayCount++;
+        }
+      });
+      document.getElementById("stat-today").textContent = todayCount;
+      document.getElementById("stat-latest").textContent = list.length ? fmtDate(list[0].registered_at) : "-";
+    }
+
+    async function loadData() {
+      var body = document.getElementById("member-body");
+      body.innerHTML = '<tr><td colspan="6" class="empty">加载中…</td></tr>';
+      try {
+        var res = await cloud.database
+          .from("member_registry")
+          .select("*")
+          .order("registered_at", { ascending: false });
+        if (res.error) throw new Error(res.error.message || "读取失败");
+        allMembers = res.data || [];
+        renderStats(allMembers);
+        renderTable(allMembers);
+      } catch (e) {
+        body.innerHTML = '<tr><td colspan="6" class="empty">数据读取失败：' + esc(e.message) + "</td></tr>";
+      }
+    }
+
+    function showAdmin() {
+      gate.style.display = "none";
+      main.style.display = "block";
+      loadData();
+    }
+
+    document.getElementById("gate-btn").addEventListener("click", function () {
+      var v = document.getElementById("admin-pwd").value;
+      if (v === ADMIN_PASSWORD) {
+        sessionStorage.setItem(STORAGE_KEY, "1");
+        gateErr.textContent = "";
+        showAdmin();
+      } else {
+        gateErr.textContent = "密码不正确";
+      }
+    });
+
+    document.getElementById("admin-pwd").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") document.getElementById("gate-btn").click();
+    });
+
+    document.getElementById("refresh-btn").addEventListener("click", loadData);
+
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      sessionStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+
+    document.getElementById("search-input").addEventListener("input", function (e) {
+      var kw = e.target.value.trim().toLowerCase();
+      if (!kw) { renderTable(allMembers); return; }
+      var filtered = allMembers.filter(function (m) {
+        return (m.email || "").toLowerCase().indexOf(kw) >= 0 ||
+               (m.nickname || "").toLowerCase().indexOf(kw) >= 0;
+      });
+      renderTable(filtered);
+    });
+
+    if (sessionStorage.getItem(STORAGE_KEY) === "1") showAdmin();
+  </script>
+</body>
+</html>
