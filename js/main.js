@@ -221,47 +221,125 @@ const isPhone = (v) => /^1[3-9]\d{9}$/.test(v);
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const isEmpty = (v) => v.trim() === "";
 
-/* 登录表单 */
+/* 登录表单（云端） */
 function initLoginForm() {
   const form = document.querySelector("#login-form");
   if (!form) return;
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const account = form.account;
+    const email = form.email;
     const pwd = form.password;
+    const globalErr = document.querySelector("#login-global-error");
+    const btn = document.querySelector("#login-btn");
     let ok = true;
 
-    if (isEmpty(account.value)) ok = showError(account, "请输入手机号或邮箱");
-    else clearError(account);
+    if (!isEmail(email.value)) ok = showError(email, "请输入正确的邮箱地址");
+    else clearError(email);
 
     if (isEmpty(pwd.value) || pwd.value.length < 6) ok = showError(pwd, "密码至少 6 位");
     else clearError(pwd);
 
-    if (ok) alert("登录成功（演示），即将返回首页");
+    if (!ok) return;
+
+    if (typeof cloud === "undefined") {
+      if (globalErr) globalErr.textContent = "云服务未加载，请刷新页面重试";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "登录中...";
+    if (globalErr) globalErr.textContent = "";
+
+    const { data: session, error } = await cloud.auth.signInWithPassword({
+      email: email.value.trim(),
+      password: pwd.value,
+    });
+
+    if (error) {
+      if (globalErr) globalErr.textContent = "账号或密码错误，请重试";
+      btn.disabled = false;
+      btn.textContent = "登 录";
+      return;
+    }
+
+    if (session) {
+      localStorage.setItem("coffee_user", JSON.stringify({
+        email: session.user?.email || email.value.trim(),
+        name: session.user?.name || session.user?.email || email.value.trim(),
+      }));
+      alert("登录成功，欢迎回来！");
+      location.href = "index.html";
+    }
   });
 }
 
-/* 注册表单 */
+/* 注册表单（云端） */
 function initRegisterForm() {
   const form = document.querySelector("#register-form");
   if (!form) return;
-  form.addEventListener("submit", (e) => {
+  let pendingOtp = null; // { email, verificationId, isExistingUser }
+
+  const sendBtn = document.querySelector("#send-code-btn");
+  const globalErr = document.querySelector("#register-global-error");
+  const regBtn = document.querySelector("#register-btn");
+
+  // 获取验证码
+  if (sendBtn) {
+    sendBtn.addEventListener("click", async () => {
+      const email = form.email;
+      if (!isEmail(email.value)) {
+        showError(email, "请先输入正确的邮箱地址");
+        return;
+      }
+      clearError(email);
+      if (typeof cloud === "undefined") {
+        if (globalErr) globalErr.textContent = "云服务未加载，请刷新页面重试";
+        return;
+      }
+      sendBtn.disabled = true;
+      sendBtn.textContent = "发送中...";
+      const sent = await cloud.auth.sendOtp({ email: email.value.trim() });
+      sendBtn.disabled = false;
+      if (sent.error) {
+        if (globalErr) globalErr.textContent = sent.error.message || "验证码发送失败，请重试";
+        sendBtn.textContent = "获取验证码";
+        return;
+      }
+      pendingOtp = {
+        email: email.value.trim(),
+        verificationId: sent.data.verificationId,
+        isExistingUser: sent.data.isExistingUser,
+      };
+      if (globalErr) globalErr.textContent = "";
+      // 倒计时
+      let count = 60;
+      sendBtn.textContent = count + "s 后重发";
+      const timer = setInterval(() => {
+        count--;
+        if (count <= 0) {
+          clearInterval(timer);
+          sendBtn.textContent = "获取验证码";
+          sendBtn.disabled = false;
+        } else {
+          sendBtn.textContent = count + "s 后重发";
+        }
+      }, 1000);
+    });
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = form.username;
-    const phone = form.phone;
     const email = form.email;
+    const code = form.code;
     const pwd = form.password;
     const pwd2 = form.password2;
     let ok = true;
 
-    if (isEmpty(name.value)) ok = showError(name, "请设置用户名");
-    else clearError(name);
-
-    if (!isPhone(phone.value)) ok = showError(phone, "请输入正确的 11 位手机号");
-    else clearError(phone);
-
     if (!isEmail(email.value)) ok = showError(email, "请输入正确的邮箱地址");
     else clearError(email);
+
+    if (isEmpty(code.value)) ok = showError(code, "请输入验证码");
+    else clearError(code);
 
     if (pwd.value.length < 6) ok = showError(pwd, "密码至少 6 位");
     else clearError(pwd);
@@ -269,7 +347,40 @@ function initRegisterForm() {
     if (pwd2.value !== pwd.value) ok = showError(pwd2, "两次输入的密码不一致");
     else clearError(pwd2);
 
-    if (ok) alert("注册成功（演示），请登录");
+    if (!ok) return;
+
+    if (!pendingOtp || pendingOtp.email !== email.value.trim()) {
+      if (globalErr) globalErr.textContent = "请先获取当前邮箱的验证码";
+      return;
+    }
+
+    if (typeof cloud === "undefined") {
+      if (globalErr) globalErr.textContent = "云服务未加载，请刷新页面重试";
+      return;
+    }
+
+    regBtn.disabled = true;
+    regBtn.textContent = "注册中...";
+    if (globalErr) globalErr.textContent = "";
+
+    const completed = await cloud.auth.verifyOtp({
+      email: pendingOtp.email,
+      verificationId: pendingOtp.verificationId,
+      isExistingUser: pendingOtp.isExistingUser,
+      token: code.value.trim(),
+      password: pendingOtp.isExistingUser ? undefined : pwd.value,
+    });
+
+    if (completed.error) {
+      if (globalErr) globalErr.textContent = completed.error.message || "注册失败，请重试";
+      regBtn.disabled = false;
+      regBtn.textContent = "注 册";
+      return;
+    }
+
+    pendingOtp = null;
+    alert("注册成功，请登录！");
+    location.href = "login.html";
   });
 }
 
@@ -364,6 +475,34 @@ function initYear() {
   if (el) el.textContent = new Date().getFullYear();
 }
 
+/* ---------- 9. 登录状态显示（导航栏） ---------- */
+function initUserState() {
+  // 读取本地保存的登录信息（仅作显示用，真实会话由云端管理）
+  let user = null;
+  try {
+    user = JSON.parse(localStorage.getItem("coffee_user"));
+  } catch (e) { user = null; }
+
+  // 找到导航栏里的"登录"链接（.nav-actions 里的最后一个 a）
+  const navActions = document.querySelector(".nav-actions");
+  if (!navActions) return;
+  const loginLink = navActions.querySelector('a[href="login.html"]');
+  if (!loginLink) return;
+
+  if (user && user.name) {
+    loginLink.textContent = "👤 " + user.name;
+    loginLink.href = "#";
+    loginLink.title = "退出登录";
+    loginLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("coffee_user");
+      if (typeof cloud !== "undefined") cloud.auth.signOut();
+      alert("已退出登录");
+      location.reload();
+    });
+  }
+}
+
 /* ---------- 初始化 ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   updateCartBadge();
@@ -377,4 +516,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCart();
   initDetail();
   initYear();
+  initUserState();
 });

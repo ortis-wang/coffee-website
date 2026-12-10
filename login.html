@@ -35,14 +35,14 @@
         <p class="form-tip" style="margin-bottom:24px;">登录斌斌咖啡会员账户</p>
 
         <div class="form-group">
-          <label for="account">手机号 / 邮箱</label>
-          <input type="text" id="account" name="account" placeholder="请输入手机号或邮箱">
+          <label for="email">邮箱</label>
+          <input type="email" id="email" name="email" placeholder="请输入注册邮箱" autocomplete="email">
           <p class="form-error"></p>
         </div>
 
         <div class="form-group">
           <label for="password">密码</label>
-          <input type="password" id="password" name="password" placeholder="至少 6 位">
+          <input type="password" id="password" name="password" placeholder="至少 6 位" autocomplete="current-password">
           <p class="form-error"></p>
         </div>
 
@@ -53,7 +53,9 @@
           <a href="#" style="color:var(--coffee);font-size:14px;">忘记密码？</a>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">登 录</button>
+        <p class="form-error" id="login-global-error" style="text-align:center;margin-bottom:12px;"></p>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">登 录</button>
         <p class="form-tip">还没有账户？<a href="register.html">立即注册</a></p>
       </form>
     </div>
@@ -69,6 +71,8 @@
     <div class="footer-bottom">© <span id="year"></span> 斌斌咖啡 Binbin Coffee · 课程作业演示站点</div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="js/cloud.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
